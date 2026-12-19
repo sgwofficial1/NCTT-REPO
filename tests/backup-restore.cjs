@@ -22,7 +22,7 @@ function input(value){return {value:'selected.json',files:[{async text(){return 
   assert.deepEqual(h.ctx.state,original);assert.equal(h.storage.get('plan'),JSON.stringify(original));assert.equal(h.alerts.length,1);
  }
  const cancelled=harness({accept:false});await cancelled.ctx.restore(input({...original,eas:'2027-04-15'}));assert.deepEqual(cancelled.ctx.state,original);assert.equal(cancelled.alerts.length,0);
- const valid=harness();await valid.ctx.restore(input({...original,eas:'2027-04-15'}));assert.equal(valid.ctx.state.eas,'2027-04-15');assert.equal(valid.ctx.state.profile.displayName,'Stefan Watson');assert.equal(valid.ctx.state.done.budget,true);assert.equal(valid.alerts.length,0);assert.equal(JSON.parse(valid.storage.get('plan')).eas,'2027-04-15');
+ const valid=harness();await valid.ctx.restore(input({...original,eas:'2027-04-15'}));assert.equal(valid.ctx.state.eas,'2027-04-15');assert.equal(valid.ctx.state.profile.displayName,'Your profile');assert.equal(valid.ctx.state.done.budget,true);assert.equal(valid.alerts.length,0);assert.equal(JSON.parse(valid.storage.get('plan')).eas,'2027-04-15');
  const model=valid.ctx.model;const legacy={...clone(original),planner:{events:[{id:'cap',status:'Completed'}]}};assert.equal(model.prepareRestore(legacy).planner.events[0].status,'Completed');
  console.log('PASS: invalid backups rejected before replacement, valid legacy imports, cancelled imports, storage failure and UI failure preserve the saved plan.');
 })().catch(error=>{console.error(error);process.exitCode=1});

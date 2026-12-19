@@ -4,27 +4,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const {transformSync} = require('esbuild');
 
-const sql = new DatabaseSync(':memory:');
-for (const name of fs.readdirSync('drizzle').filter(name => name.endsWith('.sql')).sort()) {
-  sql.exec(fs.readFileSync('drizzle/' + name, 'utf8').replaceAll('--> statement-breakpoint',''));
-}
-const db = {prepare(query) {
-  return {bind(...args) {
-    const statement = sql.prepare(query);
-    return {
-      run: () => ({meta:statement.run(...args)}),
-      first: () => statement.get(...args),
-      all: () => ({results:statement.all(...args)}),
-    };
-  }};
-}};
-const server = {module:{exports:{}}, Response, URL, env:{DB:db}, sameOrigin(request) {
-  if (request.headers.get('origin') !== new URL(request.url).origin) throw Error('Origin');
-}};
-server.exports = server.module.exports;
-const source = fs.readFileSync('app/api/planner/route.ts','utf8').replace(/^import .*?;$/gm,'');
-vm.runInNewContext(transformSync(source,{loader:'ts',format:'cjs'}).code,server);
-const api = server.module.exports;
+const {database,binding,loader}=require('./helpers/runtime.cjs');
+const sql=database();const db=binding(sql);
+const api=loader({DB:db})('app/api/planner/route.ts');
 const clientCode = fs.readFileSync('public/planner-account.js','utf8');
 const plannerCode = fs.readFileSync('public/planner.js','utf8');
 function session(owner, events=[]) {
@@ -44,6 +26,8 @@ function session(owner, events=[]) {
     allDay:false,start:'2026-11-09T09:00',end:'2026-11-09T09:30',notes:'',location:'',repeat:'None',reminder:'None',subtasks:[]};
   const first = session('alice',[old]);
   await first.account.load();
+  assert.equal(first.state.planner.events.length,0,'browser appointments require explicit import');
+  await first.account.importLocal({planner:{events:[old]}});
   const fresh = session('alice');
   await fresh.account.load();
   assert.equal(fresh.state.planner.events[0].title,old.title);

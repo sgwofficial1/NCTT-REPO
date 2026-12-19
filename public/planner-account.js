@@ -19,27 +19,26 @@ const PlannerAccount = (() => {
     phase = 'loading';
     if (page === 'Schedule & Plan') renderPlanner();
     try {
-      const local = (state.planner?.events || []).filter(isPersonal);
-      let {items} = await request();
-      const known = new Set(items.map(row => row.id));
-      const missing = local.filter(event => !known.has(event.id));
-      for (const event of missing) {
-        try { await write(event.id,event,0); } catch (error) { if (error.status !== 409) throw error; }
-      }
-      if (missing.length) ({items} = await request());
+      const {items,completed={}} = await request();
+      if(typeof AccountSync!=='undefined')await AccountSync.load();
       revisions.clear();
       for (const item of items) revisions.set(item.id,item.revision);
       state.planner ??= {events:[],completed:{},dismissed:{}};
-      const linked = (state.planner.events || []).filter(event => !isPersonal(event));
-      state.planner.events = linked.concat(items.filter(row => row.event).map(row => row.event));
+      state.planner.events = items.filter(row => row.event).map(row => row.event);
+      state.planner.completed = completed;
+      for(const event of state.planner.events)if(event.linked)state.done[event.id]=event.status==='Completed';
+      const trs=state.planner.events.find(event=>event.id==='trs');
+      if(trs){state.profile??={};state.profile.trsScheduled=true;state.profile.trsStart=trs.start.slice(0,10);state.profile.trsEnd=trs.end.slice(0,10);}
+      else if(items.some(row=>row.id==='trs')){state.profile??={};state.profile.trsScheduled=false;}
       save();
       phase = 'ready';
-      notice = 'Personal calendar items saved to your account.';
+      notice = 'Calendar items and recurring completion saved to your account.';
     } catch (error) {
       phase = 'error';
       notice = 'Could not sync your schedule. ' + error.message;
     }
     if (page === 'Schedule & Plan') renderPlanner();
+    else if(['Overview','My checklist'].includes(page)&&typeof render==='function')render();
   }
   async function persist(id,event) {
     if (!NCTT_SIGNED_IN) return true;
@@ -50,6 +49,7 @@ const PlannerAccount = (() => {
     try {
       const result = await write(id,event,revisions.get(id) || 0);
       revisions.set(id,result.revision);
+      if(event?.linked && typeof AccountSync!=='undefined')await AccountSync.load();
       notice = event ? 'Saved to your account.' : 'Deleted from your account.';
       return true;
     } catch (error) {
@@ -74,5 +74,40 @@ const PlannerAccount = (() => {
     if (!NCTT_SIGNED_IN) return '<p class="p-caption">This calendar is stored in this browser.</p>';
     return '<p class="p-caption" role="status"><span id="planner-save-status">' + esc(notice) + '</span> <button type="button" onclick="PlannerAccount.load()">Reload schedule</button></p>';
   }
-  return {load,persist,shell,status};
+  async function completeOccurrence(id,date,completed){
+    if(!NCTT_SIGNED_IN)return true;
+    if(phase!=='ready'||writing){show('Reload your schedule before saving.');return false;}
+    writing=true;
+    try{const result=await request({method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,revision:revisions.get(id)||0,occurrenceDate:date,completed})});revisions.set(id,result.revision);return true;}
+    catch(error){show(error.message);return false;}finally{writing=false;}
+  }
+  async function importLocal(source){
+    await load();if(phase!=='ready')throw Error(notice);
+    for(const event of source.planner?.events||[]){
+      if(revisions.has(event.id))continue; // Includes deletion markers: never resurrect deleted events.
+      const normalized={...event,linked:!isPersonal(event),timeZone:event.timeZone||null};
+      if(!await persist(event.id,normalized))throw Error(notice);
+    }
+    await load();if(phase!=='ready')throw Error(notice);
+    for(const [key,done] of Object.entries(source.planner?.completed||{})){
+      if(!done||state.planner.completed[key])continue;const separator=key.lastIndexOf('@'),id=key.slice(0,separator),date=key.slice(separator+1);
+      if(!state.planner.events.some(event=>event.id===id&&event.repeat!=='None'))continue;
+      if(!await completeOccurrence(id,date,true))throw Error(notice);
+    }
+    await load();if(phase!=='ready')throw Error(notice);
+  }
+  async function scheduleTrs(raw){
+    if(!NCTT_SIGNED_IN)return true;
+    if(phase!=='ready')await load();if(phase!=='ready')return false;
+    const existing=state.planner?.events?.find(event=>event.id==='trs');
+    if(!raw.trsScheduled){if(existing&&!await persist('trs',null))return false;}
+    else{
+      const event={id:'trs',title:'Transition Readiness Seminar',kind:'Appointment',category:'TRP',allDay:true,location:raw.transitionOffice||'',notes:'',repeat:'None',reminder:'None',subtasks:[],...existing,
+        start:raw.trsStart+(existing&&!existing.allDay?existing.start.slice(10):''),end:raw.trsEnd+(existing&&!existing.allDay?existing.end.slice(10):''),
+        status:state.done.trs?'Completed':'Scheduled',linked:true};
+      if(!await persist('trs',event))return false;
+    }
+    await load();return phase==='ready';
+  }
+  return {load,persist,shell,status,completeOccurrence,importLocal,scheduleTrs};
 })();
