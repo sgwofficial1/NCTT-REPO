@@ -1,13 +1,14 @@
 const api = 'https://api.va.gov/v1/gi/';
 const codePattern = /^[A-Z0-9]{8}$/;
 
+type VAResponse = {data:any; links?:{next?:string}; meta?:{count?:number; version?:{createdAt?:string}}};
 async function va(path: string) {
   const response = await fetch(api + path, {
     headers: {Accept:'application/json', 'X-Key-Inflection':'camel'},
     signal: AbortSignal.timeout(12000)
   });
   if (!response.ok) throw Error('VA lookup failed');
-  return response.json();
+  return response.json() as Promise<VAResponse>;
 }
 const amount = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
 function identity(a: any) {

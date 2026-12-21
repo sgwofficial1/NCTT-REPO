@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),{webcrypto}=require('node:crypto');
-const html=fs.readFileSync('app/tracker.html','utf8').replaceAll('__NCTT_SIGNED_IN__','false');
+const html=fs.readFileSync('app/tracker.html','utf8').replaceAll('__NCTT_SIGNED_IN__','false').replaceAll('__NCTT_ACCOUNT_ID__','null');
 const inline=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(match=>match[1]).find(s=>s.includes('const KEY='));
 const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',innerHTML:''});return nodes.get(id)};
 const stored=new Map();

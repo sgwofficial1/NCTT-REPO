@@ -10,7 +10,7 @@ const raw=m.read(state);raw.eas='2027-04-15';raw.displayName='Stefan W.';raw.goa
 m.apply(state,raw,false);
 assert.equal(state.eas,'2027-04-15');assert.equal(state.profile.displayName,'Stefan W.');
 for(const key of ['done','notes','vault','calculatorScenarios','planner'])assert.deepEqual(state[key],original[key],key+' must survive a Settings save');
-const setup=m.read(state);setup.initialCounseling=false;setup.preSeparation=true;setup.trsStart='2026-11-09';setup.trsEnd='2026-11-13';state.setupDraft={eas:'2028-01-01'};state.setupPending=true;
+const setup=m.read(state);setup.trsScheduled=true;setup.initialCounseling=false;setup.preSeparation=true;setup.trsStart='2026-11-09';setup.trsEnd='2026-11-13';state.setupDraft={eas:'2028-01-01'};state.setupPending=true;
 m.apply(state,setup,true);
 assert.equal(state.done.ic,false);assert.equal(state.done.budget,true);assert.equal(state.setupComplete,true);assert.equal(state.setupDraft,undefined);assert.equal(state.setupPending,undefined);
 assert.equal(state.planner.events[0].start,'2026-11-09T08:00');assert.equal(state.planner.events[0].end,'2026-11-13T16:00');assert.equal(state.planner.events[0].location,'Room 4');assert.equal(state.planner.events[0].notes,'Keep this note');assert.deepEqual(state.planner.events[1],original.planner.events[1]);

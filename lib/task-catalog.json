@@ -1,0 +1,344 @@
+[
+  {
+    "id": "checklist/preic",
+    "parentId": null,
+    "title": "Pre-Initial Counseling",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 0,
+    "optional": false
+  },
+  {
+    "id": "checklist/ic",
+    "parentId": null,
+    "title": "Initial Counseling",
+    "category": "TRP",
+    "daysBeforeEas": 365,
+    "sortOrder": 1,
+    "optional": false
+  },
+  {
+    "id": "checklist/pre",
+    "parentId": null,
+    "title": "Pre-Separation Counseling",
+    "category": "TRP",
+    "daysBeforeEas": 365,
+    "sortOrder": 2,
+    "optional": false
+  },
+  {
+    "id": "checklist/trs",
+    "parentId": null,
+    "title": "Attend TRS",
+    "category": "TRP",
+    "daysBeforeEas": 180,
+    "sortOrder": 3,
+    "optional": false
+  },
+  {
+    "id": "checklist/itp",
+    "parentId": null,
+    "title": "Update Individual Transition Plan",
+    "category": "TRP",
+    "daysBeforeEas": 120,
+    "sortOrder": 4,
+    "optional": false
+  },
+  {
+    "id": "checklist/tier",
+    "parentId": null,
+    "title": "Confirm tier-specific readiness documents",
+    "category": "TRP",
+    "daysBeforeEas": 120,
+    "sortOrder": 5,
+    "optional": false
+  },
+  {
+    "id": "checklist/cap",
+    "parentId": null,
+    "title": "Complete Capstone Review",
+    "category": "TRP",
+    "daysBeforeEas": 120,
+    "sortOrder": 6,
+    "optional": false
+  },
+  {
+    "id": "checklist/cmd",
+    "parentId": null,
+    "title": "Complete Commander’s Verification",
+    "category": "TRP",
+    "daysBeforeEas": 90,
+    "sortOrder": 7,
+    "optional": false
+  },
+  {
+    "id": "checklist/jst",
+    "parentId": null,
+    "title": "Download JST and compare college programs",
+    "category": "College",
+    "daysBeforeEas": null,
+    "sortOrder": 8,
+    "optional": false
+  },
+  {
+    "id": "checklist/gi",
+    "parentId": null,
+    "title": "Review GI Bill eligibility and apply",
+    "category": "College",
+    "daysBeforeEas": null,
+    "sortOrder": 9,
+    "optional": false
+  },
+  {
+    "id": "checklist/school",
+    "parentId": null,
+    "title": "Choose schools and track application deadlines",
+    "category": "College",
+    "daysBeforeEas": null,
+    "sortOrder": 10,
+    "optional": false
+  },
+  {
+    "id": "checklist/sbbrief",
+    "parentId": null,
+    "title": "Attend New River SkillBridge information session",
+    "category": "SkillBridge",
+    "daysBeforeEas": null,
+    "sortOrder": 11,
+    "optional": false
+  },
+  {
+    "id": "checklist/sbprovider",
+    "parentId": null,
+    "title": "Select approved provider and training dates",
+    "category": "SkillBridge",
+    "daysBeforeEas": null,
+    "sortOrder": 12,
+    "optional": false
+  },
+  {
+    "id": "checklist/sbpacket",
+    "parentId": null,
+    "title": "Submit application and obtain command approval",
+    "category": "SkillBridge",
+    "daysBeforeEas": null,
+    "sortOrder": 13,
+    "optional": false
+  },
+  {
+    "id": "checklist/bdd",
+    "parentId": null,
+    "title": "Review BDD claim eligibility and submit if applicable",
+    "category": "VA benefits",
+    "daysBeforeEas": 90,
+    "sortOrder": 14,
+    "optional": false
+  },
+  {
+    "id": "checklist/vahealth",
+    "parentId": null,
+    "title": "Review VA healthcare enrollment and coverage",
+    "category": "VA benefits",
+    "daysBeforeEas": null,
+    "sortOrder": 15,
+    "optional": false
+  },
+  {
+    "id": "checklist/vso",
+    "parentId": null,
+    "title": "Meet a VA-accredited representative",
+    "category": "VA benefits",
+    "daysBeforeEas": null,
+    "sortOrder": 16,
+    "optional": false
+  },
+  {
+    "id": "checklist/str",
+    "parentId": null,
+    "title": "Obtain medical and dental records",
+    "category": "Medical",
+    "daysBeforeEas": null,
+    "sortOrder": 17,
+    "optional": false
+  },
+  {
+    "id": "checklist/sha",
+    "parentId": null,
+    "title": "Arrange separation health assessment",
+    "category": "Medical",
+    "daysBeforeEas": null,
+    "sortOrder": 18,
+    "optional": false
+  },
+  {
+    "id": "checklist/coverage",
+    "parentId": null,
+    "title": "Plan health insurance and prescriptions",
+    "category": "Medical",
+    "daysBeforeEas": null,
+    "sortOrder": 19,
+    "optional": false
+  },
+  {
+    "id": "checklist/budget",
+    "parentId": null,
+    "title": "Build civilian monthly budget",
+    "category": "Finances",
+    "daysBeforeEas": null,
+    "sortOrder": 20,
+    "optional": false
+  },
+  {
+    "id": "checklist/pay",
+    "parentId": null,
+    "title": "Review final pay, leave and TSP access",
+    "category": "Finances",
+    "daysBeforeEas": null,
+    "sortOrder": 21,
+    "optional": false
+  },
+  {
+    "id": "checklist/bank",
+    "parentId": null,
+    "title": "Update personal banking and contact details",
+    "category": "Finances",
+    "daysBeforeEas": null,
+    "sortOrder": 22,
+    "optional": false
+  },
+  {
+    "id": "checklist/home",
+    "parentId": null,
+    "title": "Choose post-service location and housing",
+    "category": "Housing",
+    "daysBeforeEas": null,
+    "sortOrder": 23,
+    "optional": false
+  },
+  {
+    "id": "checklist/move",
+    "parentId": null,
+    "title": "Coordinate move and transportation",
+    "category": "Housing",
+    "daysBeforeEas": null,
+    "sortOrder": 24,
+    "optional": false
+  },
+  {
+    "id": "checklist/checkout",
+    "parentId": null,
+    "title": "Obtain unit and IPAC checkout requirements",
+    "category": "Final checkout",
+    "daysBeforeEas": null,
+    "sortOrder": 25,
+    "optional": false
+  },
+  {
+    "id": "checklist/gear",
+    "parentId": null,
+    "title": "Complete gear turn-in and clearances",
+    "category": "Final checkout",
+    "daysBeforeEas": null,
+    "sortOrder": 26,
+    "optional": false
+  },
+  {
+    "id": "checklist/dd214",
+    "parentId": null,
+    "title": "Review DD214 and retain separation documents",
+    "category": "Final checkout",
+    "daysBeforeEas": null,
+    "sortOrder": 27,
+    "optional": false
+  },
+  {
+    "id": "checklist/access",
+    "parentId": null,
+    "title": "Test personal access to government accounts",
+    "category": "Final checkout",
+    "daysBeforeEas": null,
+    "sortOrder": 28,
+    "optional": false
+  },
+  {
+    "id": "preic/dd2648",
+    "parentId": "checklist/preic",
+    "title": "Launch DD Form 2648 eForm",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 0,
+    "optional": false
+  },
+  {
+    "id": "preic/va",
+    "parentId": "checklist/preic",
+    "title": "Register on VA.gov",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 1,
+    "optional": false
+  },
+  {
+    "id": "preic/vmet",
+    "parentId": "checklist/preic",
+    "title": "Download VMET (DD Form 2586)",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 2,
+    "optional": false
+  },
+  {
+    "id": "preic/jst",
+    "parentId": "checklist/preic",
+    "title": "Download Joint Services Transcript (JST)",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 3,
+    "optional": false
+  },
+  {
+    "id": "preic/itp",
+    "parentId": "checklist/preic",
+    "title": "Complete NAVMC 17031 Self-Assessment / ITP",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 4,
+    "optional": false
+  },
+  {
+    "id": "preic/mol",
+    "parentId": "checklist/preic",
+    "title": "Update your MOL email address",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 5,
+    "optional": false
+  },
+  {
+    "id": "preic/guide",
+    "parentId": "checklist/preic",
+    "title": "Review the Pre-Separation Counseling Resource Guide",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 6,
+    "optional": false
+  },
+  {
+    "id": "preic/roob",
+    "parentId": "checklist/preic",
+    "title": "Complete Reserve Obligations & Opportunities Brief (ROOB)",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 7,
+    "optional": false
+  },
+  {
+    "id": "preic/mfl",
+    "parentId": "checklist/preic",
+    "title": "Join the Marine for Life Network",
+    "category": "TRP",
+    "daysBeforeEas": null,
+    "sortOrder": 8,
+    "optional": true
+  }
+]

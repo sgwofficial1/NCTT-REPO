@@ -4,14 +4,8 @@ sql.exec('CREATE TABLE document_folders(id TEXT PRIMARY KEY, owner_id TEXT, pare
 const objects=new Map();let storageFails=false;
 const bucket={async delete(keys){if(storageFails)throw Error('Storage unavailable');for(const key of Array.isArray(keys)?keys:[keys])objects.delete(key)}};
 const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}},async run(){return sql.prepare(query).run(...args)},query,args}}}},async batch(statements){sql.exec('BEGIN');try{const result=statements.map(s=>sql.prepare(s.query).run(...s.args));sql.exec('COMMIT');return result}catch(e){sql.exec('ROLLBACK');throw e}}};
-let context={module:{exports:{}},Response,URL,env:{DB:db,BUCKET:bucket}};context.exports=context.module.exports;vm.createContext(context);
-let source=fs.readFileSync('lib/docs.ts','utf8').replace("import {env} from 'cloudflare:workers';",'');
-vm.runInContext(transformSync(source,{loader:'ts',format:'cjs',define:{'import.meta.env.DEV':'false'}}).code,context);
-const helpers=context.module.exports;
-context={module:{exports:{}},Response,helpers};context.exports=context.module.exports;vm.createContext(context);
-source=fs.readFileSync('app/api/docs/route.ts','utf8').replace(/^import .*?;\n/,'const {bindings,owner,sameOrigin,validFolder,text,fail,TYPES,MAX_FILE,isFormat}=helpers;\n');
-vm.runInContext(transformSync(source,{loader:'ts',format:'cjs'}).code,context);
-const route=context.module.exports;
+const load=require('./helpers/runtime.cjs').loader({DB:db,BUCKET:bucket});
+const helpers=load('lib/docs.ts'),route=load('app/api/docs/route.ts');
 function folder(id,parent=null,owner='alice'){sql.prepare('INSERT INTO document_folders VALUES(?,?,?,?)').run(id,owner,parent,id)}
 function file(id,parent=null,owner='alice'){sql.prepare('INSERT INTO documents VALUES(?,?,?,?)').run(id,owner,parent,id+'-object');objects.set(id+'-object',id)}
 async function remove(data,owner='alice',origin='https://site.test'){return route.DELETE(new Request('https://site.test/api/docs',{method:'DELETE',headers:{...(owner?{'oai-authenticated-user-id':owner}:{}),origin,'content-type':'application/json'},body:JSON.stringify(data)}))}

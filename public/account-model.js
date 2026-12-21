@@ -3,9 +3,9 @@ const AccountModel = (() => {
   const goals = ['College', 'SkillBridge', 'Employment', 'Explore options', 'VA benefits'];
   const reminderOptions = ['None', 'At start', '15 minutes before', '1 hour before', '1 day before'];
   const defaults = {
-    displayName: 'Stefan Watson', serviceBranch: 'Marine Corps', transitionOffice: 'New River Air Station',
+    displayName: 'Your profile', serviceBranch: 'Marine Corps', transitionOffice: 'New River Air Station',
     transitionType: 'Separating', goals: ['College', 'SkillBridge'],
-    trsScheduled: true, trsStart: '2026-11-02', trsEnd: '2026-11-06'
+    trsScheduled: false, trsStart: '2026-11-02', trsEnd: '2026-11-06'
   };
   const preferenceDefaults = {upcomingAppointments: true, taskDeadlines: true, overdueTasks: true, defaultReminder: '1 day before'};
 

@@ -1,6 +1,6 @@
-# vinext-starter
+# NCTT
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+NCTT is a Marine Corps transition tracker built on [vinext](https://github.com/cloudflare/vinext), Cloudflare D1, Drizzle, and R2.
 
 ## Prerequisites
 
@@ -50,7 +50,12 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 - the remaining `scripts/` files select execution profiles and run installation, development, and builds; the plugin's helpers orchestrate the Sites lifecycle
 - `dist/` contains generated deployment output; `.vinext/`, `.wrangler/`, and `.sites-runtime/` contain ignored local tool state
 - `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
+- `db/schema.ts` defines users, transition tasks, calendar events, recurring occurrence completion, document folders, and R2 document metadata
+- `lib/task-catalog.json` provisions the checklist with separate IDs for main checklist and pre-counseling items
+- `app/api/transition/route.ts` saves checklist progress and basic profile fields with revision checks
+- `app/api/planner/route.ts` saves normalized events, subtasks, and occurrence completion atomically
+- `planner_events` retains legacy JSON and deletion markers during cutover; it is no longer the active event store
+- `drizzle/0003_nctt_normalized_core.sql` upgrades the existing schema; follow [the migration guide](docs/persistence-migration.md) before applying it
 - `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings—update these declarations if binding names change
 - `examples/d1/` contains an optional D1 example surface
 - `drizzle.config.ts` supports local migration generation when needed
@@ -105,6 +110,24 @@ SIWC establishes identity only; it does not prove workspace membership. Use the 
 
 Use SIWC for account pages, user-specific dashboards, saved records, and write actions tied to the current ChatGPT user. Leave public content anonymous.
 
+## Persistence and browser imports
+
+Checklist status, notes, target dates, display name, EAS date, calendar events,
+subtasks, and recurring completion are stored per account. Documents retain their
+R2 object keys. The current sign-in integration is unchanged; the user table does
+not implement password or SMS authentication.
+
+Browser storage is partitioned by the authenticated account ID. Old browser-only
+plans are not automatically attached to an account. Use **Import browser checklist
+& calendar** after confirming the source belongs to the signed-in user. The source
+backup is retained. An import replaces checklist/basic-profile values explicitly;
+it does not overwrite existing online events or resurrect deleted appointments.
+New accounts start with no completed tasks and no assumed TRS booking.
+
+Additional preferences, calculator scenarios, draft setup, and the encrypted vault
+remain browser-local. Back them up before switching devices. Scheduling is stored
+as civil dates/times; historical time zones and completion timestamps can be unknown.
+
 ## Local D1 migrations
 
 For a D1-backed local preview, generate SQL with `npm run db:generate`. Build once through the Sites skill's build entrypoint (or `npm run build` for standalone use) to generate `dist/server/wrangler.json`, rebuilding if bindings change. From the project root, apply each pending migration in order:
@@ -122,6 +145,8 @@ Replace the filename with the pending migration and `DB` with your D1 binding na
 - `npm run build`: build the deployable Sites artifact
 - `npm run start`: preview the built Worker locally with D1/R2 support
 - `npm run db:generate`: generate Drizzle migrations after schema changes
+- `npm run typecheck`: check TypeScript without emitting files
+- `npm test`: exercise migration, API, synchronization, and existing application behavior
 
 When using the Sites plugin, follow its skill instructions for installation, builds, and publishing. These npm commands remain available for standalone use.
 
